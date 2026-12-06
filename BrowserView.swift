@@ -22,7 +22,6 @@ struct BrowserView: View {
         WebView(browserManager.page)
             .scrollBounceBehavior(.basedOnSize, axes: [.vertical, .horizontal])
             .ignoresSafeArea(.all, edges: .bottom)
-            .navigationSplitViewColumnWidth(min: 800, ideal: 800)
 
             // Adds website and navigation controls to the browser.
             .browserToolbar()
