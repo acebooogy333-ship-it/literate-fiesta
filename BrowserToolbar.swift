@@ -51,9 +51,7 @@ struct BrowserToolbar: ViewModifier {
 
 /// The browser's navigation and action toolbar controls.
 struct BrowserToolbarControls: ToolbarContent {
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(BrowserManager.self) private var browserManager
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.openWindow) private var openWindow
     @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
     @Binding var contentTypes: [UTType]
@@ -63,7 +61,6 @@ struct BrowserToolbarControls: ToolbarContent {
 
         // Navigation controls.
         ToolbarItemGroup(placement: .navigation) {
-            toggleSidebarButton
             backButton
             forwardButton
         }
@@ -73,26 +70,12 @@ struct BrowserToolbarControls: ToolbarContent {
             reloadButton
             findOnPageButton
             openInNewWindowButton
-            #if os(macOS)
             openInNewPrivateWindowButton
-            #endif
             shareAndExportMenu
         }
     }
 
     // MARK: - View Helpers
-
-    // Dismisses the browser to show the sidebar on compact displays.
-    @ViewBuilder
-    private var toggleSidebarButton: some View {
-        if horizontalSizeClass == .compact {
-            Button {
-                dismiss()
-            } label: {
-                Label("Sidebar", systemImage: "sidebar.leading")
-            }
-        }
-    }
 
     // Navigates back, with a menu of recent pages.
     private var backButton: some View {
